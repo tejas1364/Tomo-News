@@ -1,0 +1,108 @@
+{
+  "masthead": "The Daily Brief",
+  "motto": "All the news that's fit to read",
+  "output_dir": "site",
+
+  "weather": {
+    "fallback": { "lat": 38.8951, "lon": -77.0364, "name": "Washington" }
+  },
+
+  "markets": [
+    ["^spx", "S&P 500"],
+    ["^ndq", "Nasdaq"],
+    ["^dji", "Dow"],
+    ["btcusd", "Bitcoin"]
+  ],
+
+  "wordle": true,
+
+  "quotes": [
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["Discipline equals freedom.", "Jocko Willink"],
+    ["What you do today can improve all your tomorrows.", "Ralph Marston"],
+    ["The best way out is always through.", "Robert Frost"]
+  ],
+
+  "llm": {
+    "provider": "anthropic_api",
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 2000,
+    "claude_bin": "claude"
+  },
+
+  "vercel": {
+    "project": "daily-brief",
+    "team_id": "",
+    "url": ""
+  },
+
+  "notify": {
+    "webhook_url": "",
+    "telegram": { "chat_id": "" }
+  },
+
+  "hotline": {
+    "channel": "telegram",
+    "persona": "You are a warm, concise assistant replying over text. Keep replies to a sentence or two. Answer what was asked; never invent facts or events.",
+    "allow": [],
+    "reply_to": "",
+    "poll_seconds": 3
+  },
+
+  "sections": [
+    {
+      "key": "TECH", "label": "Tech", "prefix": "T", "count": 3,
+      "topic": "a technology, product, gadget, software, AI, or consumer tech itself",
+      "feeds": [
+        ["Google News", "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en"],
+        ["The Verge", "https://www.theverge.com/rss/index.xml"],
+        ["BBC", "https://feeds.bbci.co.uk/news/technology/rss.xml"]
+      ]
+    },
+    {
+      "key": "BUSINESS", "label": "Business", "prefix": "B", "count": 3,
+      "topic": "markets, the economy, a public company's earnings/finances/deals, trade, jobs",
+      "feeds": [
+        ["Google News", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"],
+        ["BBC", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+        ["CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"]
+      ]
+    },
+    {
+      "key": "SCIENCE", "label": "Science", "prefix": "S", "count": 3,
+      "topic": "basic research, discoveries, space, physics, biology, climate science",
+      "feeds": [
+        ["Science Daily", "https://www.sciencedaily.com/rss/top/science.xml"],
+        ["Phys.org", "https://phys.org/rss-feed/"],
+        ["Quanta", "https://www.quantamagazine.org/feed/"]
+      ]
+    },
+    {
+      "key": "HEALTH", "label": "Health & medicine", "prefix": "H", "count": 3,
+      "topic": "disease, medicine, healthcare, drugs, public health, biotech",
+      "feeds": [
+        ["Google News", "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en"],
+        ["NPR", "https://feeds.npr.org/1128/rss.xml"],
+        ["BBC", "https://feeds.bbci.co.uk/news/health/rss.xml"]
+      ]
+    },
+    {
+      "key": "WORLD", "label": "World", "prefix": "W", "count": 4,
+      "topic": "significant international news that is not tech/business/science/health",
+      "feeds": [
+        ["BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"],
+        ["NPR", "https://feeds.npr.org/1004/rss.xml"],
+        ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"],
+        ["Guardian", "https://www.theguardian.com/world/rss"]
+      ]
+    },
+    {
+      "key": "US", "label": "U.S.", "prefix": "U", "count": 4,
+      "topic": "U.S. national news that is not tech/business/science/health",
+      "feeds": [
+        ["NPR", "https://feeds.npr.org/1001/rss.xml"],
+        ["Google News", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"]
+      ]
+    }
+  ]
+}

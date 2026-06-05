@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+*.env
+!.env.example
+
+# config.json is committed (no secrets — secrets live in .env) so CI can use it.
+# If you'd rather keep it local, uncomment the next line:
+# config.json
+
+# Build output
+site/
+*.html
+!examples/*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
