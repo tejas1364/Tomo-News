@@ -97,11 +97,19 @@
       ]
     },
     {
-      "key": "US", "label": "U.S.", "prefix": "U", "count": 4,
-      "topic": "U.S. national news that is not tech/business/science/health",
+      "key": "US", "label": "U.S.", "prefix": "U", "count": 3,
+      "topic": "U.S. national news that is not tech/business/science/health/local",
       "feeds": [
         ["NPR", "https://feeds.npr.org/1001/rss.xml"],
         ["Google News", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"]
+      ]
+    },
+    {
+      "key": "LOCAL", "label": "Local news", "prefix": "L", "count": 4,
+      "topic": "news local to YOUR city/region — change these feeds to your own area (e.g. a local outlet's RSS and a Google News search for your city). Defaults to Washington, DC.",
+      "feeds": [
+        ["WTOP", "https://wtop.com/feed/"],
+        ["Google News", "https://news.google.com/rss/search?q=Washington+DC+when:1d&hl=en-US&gl=US&ceid=US:en"]
       ]
     }
   ]

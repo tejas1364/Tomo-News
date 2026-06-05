@@ -57,6 +57,17 @@ topic or search feeds:
 - Topic: `https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en`
 - Search: `https://news.google.com/rss/search?q=YOUR+QUERY+when:1d&hl=en-US&gl=US&ceid=US:en`
 
+### Local news
+
+The example includes a `LOCAL` section pinned to Washington, DC. To make it your
+own, swap its feeds for your city: a local outlet's RSS plus a Google News search
+for your area, e.g. `q=Austin+TX+when:1d`. Because the published page is static
+and built once for everyone, the Local section is local to **you (the
+publisher)**, not to each reader. Truly per-reader local news isn't possible in a
+static page (the LLM curates at build time, and browsers can't read most news
+feeds cross-origin) — the closest reader-aware option is a client-side link to
+live local coverage for the visitor's detected city.
+
 ## LLM
 
 ```json
