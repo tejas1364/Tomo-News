@@ -13,8 +13,9 @@ the new edition is up.
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-stdlib%20only-green.svg)
 
-> A rendered example is in [`examples/sample-brief.html`](examples/sample-brief.html) —
-> open it in a browser to see the layout.
+**Live demo:** https://tejas1364.github.io/Tomo-News/ — the rendered brief (the
+weather reflects *your* location, not the author's). A static copy is also in
+[`examples/sample-brief.html`](examples/sample-brief.html).
 
 ## Why
 
@@ -141,7 +142,9 @@ tomo-news/
 │   ├── configuration.md
 │   ├── deployment.md
 │   └── hotline.md
-└── .github/workflows/daily.yml
+└── .github/workflows/
+    ├── daily.yml             # scheduled build + deploy to Vercel
+    └── pages.yml             # publish the live demo to GitHub Pages
 ```
 
 ## Limitations

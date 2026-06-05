@@ -50,6 +50,22 @@ Create `~/Library/LaunchAgents/com.tomonews.daily.plist` with a
 `StartCalendarInterval` entry that runs `python3 /path/to/tomo-news/tomo_news.py`,
 then `launchctl load` it. (cron is simpler if you don't need launchd specifics.)
 
+## Live demo on GitHub Pages
+
+A second workflow, [`.github/workflows/pages.yml`](../.github/workflows/pages.yml),
+publishes the rendered sample to GitHub Pages as a public demo. It serves a
+static page and needs **no secrets** — the weather resolves in each visitor's
+own browser, so the demo discloses nothing about you.
+
+Enable it once: **Settings → Pages → Build and deployment → Source: GitHub
+Actions.** Then every push to `main` (or a manual run) deploys, and the demo
+appears at `https://<user>.github.io/<repo>/`.
+
+This is a static showcase of the sample. To make the demo update with real news
+daily, run the full pipeline in CI (with `ANTHROPIC_API_KEY`) and copy its
+`site/index.html` into the Pages artifact instead of the sample — but note that
+costs an LLM call per run and is usually unnecessary for a demo.
+
 ## Notifications
 
 Set `notify.webhook_url` in `config.json` or `NOTIFY_WEBHOOK` in `.env` to have

@@ -1,0 +1,41 @@
+name: Demo (GitHub Pages)
+
+# Publishes a live demo of the rendered brief to GitHub Pages. It serves the
+# static sample (examples/sample-brief.html) — no API keys or secrets needed.
+# Weather on the page is resolved in the visitor's own browser, so the demo
+# reveals nothing about you. Runs on every push to main, or on demand.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; newer pushes supersede in-flight ones.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble demo site
+        run: |
+          mkdir -p _site
+          cp examples/sample-brief.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
