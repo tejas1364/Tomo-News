@@ -27,8 +27,9 @@ read.
 
 ## Features
 
-- **Curated, sectioned brief.** You define the sections (Tech, Business, World,
-  …) and their feeds; an LLM selects the top stories per section, deduplicates
+- **Curated, sectioned brief.** You define the sections — the default set is
+  Tech, Startups & VC, Business, Health, Science, Local news, and Global — and
+  their feeds; an LLM selects the top stories per section, deduplicates
   overlapping coverage, and writes a one-line "why it matters" for each.
 - **Newspaper design.** A warm, light, broadsheet layout: serif type, masthead,
   drop-capped lead, pull-quote, and lettered section heads. Responsive — full
