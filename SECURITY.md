@@ -37,8 +37,8 @@ for anything exploitable. We aim to acknowledge reports within a few days.
 
 ## Trust model
 
-Feeds, market data, the Wordle source, and the LLM's output are all treated as
-untrusted: feed text is HTML-escaped, links are restricted to `http(s)`, the LLM
-is given no tools and never supplies URLs, and numeric/market values are typed.
+Feeds, the Wordle source, and the LLM's output are all treated as untrusted:
+feed text is HTML-escaped, links are restricted to `http(s)`, the LLM is given no
+tools and never supplies URLs, and the Wordle answer is validated before use.
 See [docs/architecture.md](docs/architecture.md) for the full trust-boundary
 table.

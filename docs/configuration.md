@@ -11,7 +11,6 @@ All behavior is controlled by `config.json` (copy it from
 | `motto` | string | Italic tagline under the masthead. Optional. |
 | `output_dir` | string | Where `index.html` is written. Default `site`. |
 | `weather.fallback` | object | `{ "lat", "lon", "name" }` used when the reader denies location or is outside U.S. coverage. |
-| `markets` | array | `[symbol, label]` pairs. [Stooq](https://stooq.com) symbols (e.g. `^spx`, `^ndq`, `^dji`, `btcusd`). Empty array hides the ticker. |
 | `wordle` | bool | Whether to include the Daily Word game. |
 | `quotes` | array | `[quote, author]` pairs; one is chosen per day by date. |
 | `llm` | object | LLM provider settings (below). |

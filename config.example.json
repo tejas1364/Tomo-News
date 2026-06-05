@@ -7,13 +7,6 @@
     "fallback": { "lat": 38.8951, "lon": -77.0364, "name": "Washington" }
   },
 
-  "markets": [
-    ["^spx", "S&P 500"],
-    ["^ndq", "Nasdaq"],
-    ["^dji", "Dow"],
-    ["btcusd", "Bitcoin"]
-  ],
-
   "wordle": true,
 
   "quotes": [

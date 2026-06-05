@@ -2,16 +2,16 @@
 """
 Tomo News — a self-hosted daily news brief.
 
-Gathers today's headlines from RSS/Atom feeds, plus live market quotes and the
-official NYT Wordle answer, asks an LLM to select and summarize the most
-significant stories into clean sections, renders a newspaper-style web page
-(with client-side, location-aware weather and a playable Wordle clone), and
-deploys it to Vercel. Optionally pings a webhook when a new edition is published.
+Gathers today's headlines from RSS/Atom feeds plus the official NYT Wordle
+answer, asks an LLM to select and summarize the most significant stories into
+clean sections, renders a newspaper-style web page (with client-side,
+location-aware weather and a playable Wordle clone), and deploys it to Vercel.
+Optionally pings a webhook when a new edition is published.
 
 Design goals:
   * Pure Python standard library — no pip dependencies.
-  * Config-driven — feeds, sections, location, markets, quotes, and the LLM
-    provider all live in config.json. No code edits to retarget it.
+  * Config-driven — feeds, sections, location, quotes, and the LLM provider all
+    live in config.json. No code edits to retarget it.
   * Safe by construction — untrusted feed text is HTML-escaped, links are
     scheme-checked, the LLM call runs with tools disabled, and secrets come from
     the environment (.env), never from tracked config.
@@ -42,6 +42,16 @@ DEFAULT_OUTPUT_DIR = ROOT / "site"
 
 UA = {"User-Agent": "tomo-news/1.0 (+https://github.com/)"}
 PER_SECTION_CAP = 14          # candidates gathered per section before the LLM picks
+
+
+# Some feeds reply 308 Permanent Redirect, which older urllib won't auto-follow.
+# Treat 308 like 307 and install globally so every urlopen() follows it.
+class _Redirect308(urllib.request.HTTPRedirectHandler):
+    def http_error_308(self, req, fp, code, msg, headers):
+        return self.http_error_307(req, fp, code, msg, headers)
+
+
+urllib.request.install_opener(urllib.request.build_opener(_Redirect308))
 
 
 # --------------------------------------------------------------- config ---
@@ -157,28 +167,6 @@ def gather_news(sections):
     return ("\n\n".join(parts), urlmap)
 
 
-def gather_markets(symbols):
-    """Day-over-day quotes from Stooq daily CSV. Per-symbol best-effort."""
-    out = []
-    for sym, label in symbols:
-        try:
-            url = f"https://stooq.com/q/d/l/?s={sym}&i=d"
-            raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA),
-                                         timeout=12).read().decode("utf-8", "ignore")
-            rows = [r for r in raw.strip().splitlines()
-                    if r and not r.lower().startswith("date")]
-            if len(rows) < 2:
-                continue
-            closes = [float(r.split(",")[4]) for r in rows[-2:]]
-            if closes[0] <= 0:
-                continue
-            out.append({"label": label, "price": closes[1],
-                        "pct": (closes[1] - closes[0]) / closes[0] * 100})
-        except Exception:
-            continue
-    return out
-
-
 def gather_wordle():
     """Today's official NYT Wordle solution -> (word, True), else (fallback, False)."""
     fallback = ["crane", "slate", "pride", "ghost", "lunar", "vivid", "quilt",
@@ -289,10 +277,6 @@ def _parse_json(raw):
 
 
 # ------------------------------------------------------------- render ---
-def _fmt_price(p):
-    return f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}"
-
-
 GAME_BLOCK = '''<section class="sec game">
 <h2>Daily Word</h2>
 <div id="wq-board" class="wq-board"></div>
@@ -377,7 +361,7 @@ if(navigator.geolocation){
 </script>'''
 
 
-def render_html(cfg, data, urlmap, markets, quote, wordle):
+def render_html(cfg, data, urlmap, quote, wordle):
     masthead = _esc(cfg.get("masthead", "The Daily Brief"))
     motto = _esc(cfg.get("motto", ""))
     fb = cfg.get("weather", {}).get("fallback", {"lat": 38.8951, "lon": -77.0364, "name": "Washington"})
@@ -410,17 +394,6 @@ def render_html(cfg, data, urlmap, markets, quote, wordle):
                 else "Today's word. Type or tap.")
         blocks.append(GAME_BLOCK.replace("__ANSWER_B64__", b64).replace("__NOTE__", note))
 
-    mk_html = ""
-    if markets:
-        cells = []
-        for m in markets:
-            cls = "up" if m["pct"] >= 0 else "down"
-            arrow = "&#9650;" if m["pct"] >= 0 else "&#9660;"
-            cells.append(f'<span class="mq">{_esc(m["label"])} <b>{_fmt_price(m["price"])}</b> '
-                         f'<span class="{cls}">{arrow}{abs(m["pct"]):.1f}%</span></span>')
-        mk_html = ('<div class="ticker"><span class="lbl">Markets &middot; last close</span>'
-                   + "".join(cells) + "</div>")
-
     weather_js = (WEATHER_JS.replace("__FB_LAT__", str(fb["lat"]))
                   .replace("__FB_LON__", str(fb["lon"]))
                   .replace("__FB_NAME__", _esc(fb["name"])))
@@ -446,10 +419,6 @@ body{{background:#fbf7ec;color:#211d17;font-family:'PT Serif',Georgia,'Times New
 .mast .motto{{font-style:italic;font-size:14px;color:#7a6f56;margin:7px 0 0}}
 .dateline{{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;text-transform:uppercase;letter-spacing:.11em;color:#5b5240;border-bottom:1px solid #211d17;padding:7px 0;margin:0 0 22px}}
 .wx{{color:#9a3324;font-weight:700}}
-.ticker{{font-size:12.5px;border-bottom:1px solid #c9bca0;padding:0 0 10px;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:5px 16px;align-items:baseline}}
-.ticker .lbl{{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;color:#7a6f56;font-weight:700}}
-.ticker .mq{{color:#433d30}} .ticker b{{font-weight:700}}
-.up{{color:#1f6b3a;font-weight:700}} .down{{color:#9a3324;font-weight:700}}
 .lead{{font-size:17px;margin:0 0 24px}}
 .lead::first-letter{{font-family:'Playfair Display',serif;font-weight:900;font-size:58px;float:left;line-height:.74;padding:8px 9px 0 0;color:#9a3324}}
 .pq{{border-top:2px solid #211d17;border-bottom:2px solid #211d17;padding:15px 8px;margin:0 0 26px;text-align:center}}
@@ -475,7 +444,6 @@ body{{background:#e3dac4;padding:30px 0}}
 <body><div class="paper">
 <header class="mast"><h1>{masthead}</h1>{f'<p class="motto">&ldquo;{motto}&rdquo;</p>' if motto else ''}</header>
 <div class="dateline"><span>{date} &middot; <span id="tomo-loc">{_esc(fb["name"])}</span> Edition</span><span class="wx" id="tomo-wx">local weather&hellip;</span></div>
-{mk_html}
 <p class="lead">{takeaway}</p>
 <div class="pq"><p class="q">&ldquo;{_esc(qtext)}&rdquo;</p><p class="a">— {_esc(qauthor)}</p></div>
 <div class="sections">{''.join(blocks)}</div>
@@ -557,7 +525,6 @@ def main():
     candidates, urlmap = gather_news(cfg["sections"])
     if not candidates:
         sys.exit("No headlines gathered — check your feeds / network.")
-    markets = gather_markets(cfg.get("markets", []))
     wordle = gather_wordle() if cfg.get("wordle", True) else None
     quote = pick_quote(cfg.get("quotes"))
 
@@ -565,7 +532,7 @@ def main():
     if not data or not data.get("sections"):
         sys.exit("LLM did not return usable JSON.")
 
-    html = render_html(cfg, data, urlmap, markets, quote, wordle)
+    html = render_html(cfg, data, urlmap, quote, wordle)
     out_dir = Path(cfg.get("output_dir") or DEFAULT_OUTPUT_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(html)

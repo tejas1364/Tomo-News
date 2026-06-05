@@ -5,9 +5,8 @@ A self-hosted daily news brief that reads like a newspaper, not a feed.
 Every day it gathers headlines from the RSS sources you choose, asks an LLM to
 pick and summarize the most significant stories into clean sections, and
 publishes a single, fast, mobile-friendly web page — complete with
-location-aware weather, a market ticker, and a playable Wordle clone that
-matches the official NYT answer. It then optionally pings a webhook so you know
-the new edition is up.
+location-aware weather and a playable Wordle clone that matches the official NYT
+answer. It then optionally pings a webhook so you know the new edition is up.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
@@ -36,7 +35,6 @@ read.
   width on desktop (two-column front page), edge-to-edge on mobile.
 - **Location-aware weather.** The page asks the browser for the reader's
   location and shows local weather, falling back to a configurable city.
-- **Market ticker.** Optional S&P / Nasdaq / Dow / crypto strip (last close).
 - **Daily Word.** A playable Wordle clone whose answer matches the official NYT
   puzzle for the day (with a local fallback word if the source is unreachable).
 - **One static page, deployed to Vercel.** Loads instantly; nothing to maintain.
@@ -49,7 +47,6 @@ read.
 ```mermaid
 flowchart LR
     A[RSS / Atom feeds] --> D[gather]
-    B[Stooq markets] --> D
     C[NYT Wordle] --> D
     D --> E[LLM: select + summarize → JSON]
     E --> F[render newspaper HTML]
@@ -82,10 +79,9 @@ Open `site/index.html` from the dry run to preview, then deploy for real.
 
 ## Configuration
 
-Everything is driven by `config.json` — masthead, sections, feeds, market
-symbols, quotes, the LLM provider/model, the Vercel project, and the weather
-fallback city. See [`docs/configuration.md`](docs/configuration.md) for every
-field.
+Everything is driven by `config.json` — masthead, sections, feeds, quotes, the
+LLM provider/model, the Vercel project, and the weather fallback city. See
+[`docs/configuration.md`](docs/configuration.md) for every field.
 
 Secrets live only in `.env` (gitignored): `ANTHROPIC_API_KEY`, `VERCEL_TOKEN`,
 and an optional `NOTIFY_WEBHOOK`.
@@ -152,7 +148,6 @@ tomo-news/
 
 - **Weather is US-only.** It uses the U.S. National Weather Service; readers
   outside the U.S. (or who deny location access) see the fallback city.
-- **Markets show the last close**, not live intraday — fine for a morning brief.
 - **LLM cost.** Each edition is one modest LLM call (a few cents on Sonnet-class
   models). The `claude_cli` provider is supported as an alternative.
 - The brief reflects the feeds and model you choose; "most significant" is the

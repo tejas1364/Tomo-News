@@ -9,8 +9,6 @@ deliberately small, dependency-free, and easy to read end to end.
    - `gather_news()` fetches each section's feeds, parses RSS *and* Atom,
      strips tracking params from links, drops non-`http(s)` links, deduplicates
      by normalized title, and tags each candidate with an ID (`T1`, `B2`, …).
-   - `gather_markets()` reads daily CSV quotes from Stooq and computes the
-     day-over-day change. Per-symbol best-effort.
    - `gather_wordle()` reads the official NYT solution for today; falls back to
      a rotating local word.
    - `pick_quote()` selects a quote by day-of-year.
@@ -46,7 +44,6 @@ produce odd copy — never code execution or data access. As defense in depth th
 |-------|-------|----------|
 | RSS/Atom feeds | untrusted | HTML-escaped on render; links scheme-checked + `rel=noopener`; titles only used as text. |
 | NYT Wordle answer | semi-trusted | validated as 5 alpha chars; base64-embedded. |
-| Stooq CSV | semi-trusted | parsed as floats; failures drop the symbol. |
 | LLM output | untrusted | parsed as JSON; story IDs map to server-known URLs (the model never supplies URLs); all fields escaped. |
 | Secrets | — | read from `.env` into the environment; never written to tracked files. |
 
